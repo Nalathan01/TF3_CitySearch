@@ -12,6 +12,9 @@ end
 
 if not okLogic then guiLog("Logikmodul nicht geladen: " .. tostring(logic)) end
 
+local loggedTowns = {}
+local loggedUsageError = false
+
 local function readTowns()
 	local towns = {}
 	local okAll, entities = pcall(api.engine.getEntitiesWithComponent, api.type.ComponentType.TOWN)
@@ -19,14 +22,24 @@ local function readTowns()
 		guiLog("Staedte lesen fehlgeschlagen: " .. tostring(entities))
 		return towns
 	end
-	local resIndex = 1
-	pcall(function() resIndex = api.type["enum"].LandUseType.RESIDENTIAL + 1 end)
 	for __, entity in ipairs(entities) do
 		local okName, name = pcall(api.engine.util.getEntityName, entity)
-		local population = 0
-		pcall(function() population = api.engine.util.town.getTownCapacityUsage(entity)[resIndex].capacity end)
+		local population, capacity = 0, 0
+		local okUse, use = pcall(api.engine.util.town.getTownCapacityUsage, entity)
+		if okUse and type(use) == "table" and use[1] then
+			population = tonumber(use[1].used) or 0
+			capacity = tonumber(use[1].capacity) or 0
+			if population <= 0 then population = capacity end
+		elseif not loggedUsageError then
+			loggedUsageError = true
+			guiLog("Einwohner lesen fehlgeschlagen: " .. tostring(use))
+		end
 		if okName and type(name) == "string" and name ~= "" then
-			towns[#towns + 1] = { entity = entity, name = name, population = population or 0 }
+			towns[#towns + 1] = { entity = entity, name = name, population = population }
+			if not loggedTowns[entity] then
+				loggedTowns[entity] = true
+				guiLog(string.format("Stadt %s '%s' Wohnbelegung %d von %d", tostring(entity), name, population, capacity))
+			end
 		else
 			guiLog("Stadt ohne Namen " .. tostring(entity))
 		end
