@@ -6,11 +6,15 @@ local styleutil = ug_require "::/gui/main/styleutil.tl"
 
 local okLogic, logic = pcall(require, "nalathan_stadtsuche::/stadtsuche/stadtsuche_logic.lua")
 
+local DEBUG = false
 local function guiLog(text)
-	pcall(function() log.warning("[Stadtsuche] " .. text) end)
+	if DEBUG then pcall(function() log.warning("[Stadtsuche] " .. text) end) end
+end
+local function guiErr(text)
+	pcall(function() (log.error or log.warning)("[Stadtsuche] " .. text) end)
 end
 
-if not okLogic then guiLog("Logikmodul nicht geladen: " .. tostring(logic)) end
+if not okLogic then guiErr("Logikmodul nicht geladen: " .. tostring(logic)) end
 
 local loggedItems = {}
 local loggedUsageError = false
@@ -41,7 +45,7 @@ local function townPopulation(entity)
 		population = tonumber(use[1].capacity) or 0
 	elseif not loggedUsageError then
 		loggedUsageError = true
-		guiLog("Einwohner lesen fehlgeschlagen: " .. tostring(use))
+		guiErr("Einwohner lesen fehlgeschlagen: " .. tostring(use))
 	end
 	return population, used
 end
@@ -62,7 +66,7 @@ local function readItems()
 		end
 		if okAll and type(entities) ~= "table" then okAll, entities = false, "keine Liste: " .. type(entities) end
 		if not okAll then
-			guiLog(kind.key .. " lesen fehlgeschlagen: " .. tostring(entities))
+			guiErr(kind.key .. " lesen fehlgeschlagen: " .. tostring(entities))
 		else
 			for __, entity in ipairs(entities) do
 				local name = entityName(entity)
@@ -181,7 +185,7 @@ end)
 local function openWindow()
 	local windowApi = game_react_globals.getDefaultWindowApi()
 	if not windowApi then
-		guiLog("Kein Fenster-API")
+		guiErr("Kein Fenster-API")
 		return
 	end
 	guiLog("Fenster geoeffnet")
