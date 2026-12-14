@@ -7,7 +7,7 @@
     ],
     "name": "Search",
     "summary": "A button with a search window to jump to any town, industry, station, line, depot or warehouse by name.",
-    "description": "SEARCH\\nA small button in the top mod area opens a search window. Type part of a name (renamed entries included, upper or lower case does not matter) and click a result to jump there with the camera. Towns, industries, stations, lines, depots and warehouses are searched. Towns are listed first with their population.\\n\\nSUCHE\\nEin kleiner Knopf im oberen Mod-Bereich öffnet ein Suchfenster. Einen Teil des Namens eingeben (auch umbenannte Einträge, Groß- und Kleinschreibung egal) und auf einen Treffer klicken, die Kamera springt dorthin. Gesucht wird in Städten, Industrien, Haltestellen, Linien, Depots und Lagern. Städte stehen zuerst, mit Einwohnerzahl.",
+    "description": "SEARCH\nA small button in the top mod area opens a search window. Type part of a name (renamed entries included, upper or lower case does not matter) and click a result to jump there with the camera. Towns, industries, stations, lines, depots and warehouses are searched. Towns are listed first with their population.\n\nSUCHE\nEin kleiner Knopf im oberen Mod-Bereich öffnet ein Suchfenster. Einen Teil des Namens eingeben (auch umbenannte Einträge, Groß- und Kleinschreibung egal) und auf einen Treffer klicken, die Kamera springt dorthin. Gesucht wird in Städten, Industrien, Haltestellen, Linien, Depots und Lagern. Städte stehen zuerst, mit Einwohnerzahl.",
     "localization": {
         "de": {
             "name": "Suche",
