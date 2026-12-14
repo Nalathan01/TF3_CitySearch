@@ -24,12 +24,11 @@ local function readTowns()
 	end
 	for __, entity in ipairs(entities) do
 		local okName, name = pcall(api.engine.util.getEntityName, entity)
-		local population, capacity = 0, 0
+		local population, used = 0, 0
 		local okUse, use = pcall(api.engine.util.town.getTownCapacityUsage, entity)
 		if okUse and type(use) == "table" and use[1] then
-			population = tonumber(use[1].used) or 0
-			capacity = tonumber(use[1].capacity) or 0
-			if population <= 0 then population = capacity end
+			used = tonumber(use[1].used) or 0
+			population = tonumber(use[1].capacity) or 0
 		elseif not loggedUsageError then
 			loggedUsageError = true
 			guiLog("Einwohner lesen fehlgeschlagen: " .. tostring(use))
@@ -38,7 +37,7 @@ local function readTowns()
 			towns[#towns + 1] = { entity = entity, name = name, population = population }
 			if not loggedTowns[entity] then
 				loggedTowns[entity] = true
-				guiLog(string.format("Stadt %s '%s' Wohnbelegung %d von %d", tostring(entity), name, population, capacity))
+				guiLog(string.format("Stadt %s '%s' Einwohner %d (belegt %d)", tostring(entity), name, population, used))
 			end
 		else
 			guiLog("Stadt ohne Namen " .. tostring(entity))
