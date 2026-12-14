@@ -59,6 +59,7 @@ SearchWindow = react.RegisterWrapperRecipe("NalathanStadtsucheWindow", builtin.W
 	local query = react.useStateLazy(function() return "" end)
 	local text = query:old() or ""
 	local rows = {
+		builtin.Component{ meta = { styleSheet = styleutil.makeStyle{ size = { 320, 1 } } } },
 		builtin.TextInputField{
 			meta = { class = "no-clear-button" },
 			value = text,

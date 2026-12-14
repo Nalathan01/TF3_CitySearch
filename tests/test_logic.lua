@@ -73,9 +73,9 @@ check("kein fehler im log", not joined:find("fehlgeschlagen") and not joined:fin
 
 local win = windowFn({})
 local rows = win.content.children
-check("fenster hat feld und 2 treffer", #rows == 3)
-check("treffer mit einwohnern", rows[2].content.text == "Hamburg (5000)" and rows[3].content.text == "Hannover (700)")
-rows[2].onClick()
+check("fenster hat feld und 2 treffer", #rows == 4)
+check("treffer mit einwohnern", rows[3].content.text == "Hamburg (5000)" and rows[4].content.text == "Hannover (700)")
+rows[3].onClick()
 check("kamera springt", focused[1] == 101)
 joined = table.concat(logs, "\n")
 check("log enthaelt suche", joined:find("Suche 'ha': 2 von 2", 1, true) ~= nil)
