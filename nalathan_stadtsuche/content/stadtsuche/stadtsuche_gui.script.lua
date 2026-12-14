@@ -20,7 +20,7 @@ local KINDS = {
 	{ key = "town", component = "TOWN", label = nil },
 	{ key = "industry", component = "INDUSTRY", label = "STADTSUCHE_ART_INDUSTRY" },
 	{ key = "station", component = "STATION_GROUP", label = "STADTSUCHE_ART_STATION" },
-	{ key = "line", component = "LINE", label = "STADTSUCHE_ART_LINE" },
+	{ key = "line", component = "LINE", label = "STADTSUCHE_ART_LINE", list = function() return api.engine.system.lineSystem.getLines() end },
 	{ key = "depot", component = "VEHICLE_DEPOT", label = "STADTSUCHE_ART_DEPOT" },
 	{ key = "warehouse", component = "WAREHOUSE", label = "STADTSUCHE_ART_WAREHOUSE" },
 }
@@ -51,11 +51,16 @@ local function readItems()
 	if cache.items and now - cache.at < 1 then return cache.items end
 	local items = {}
 	for order, kind in ipairs(KINDS) do
-		local okType, componentType = pcall(function() return api.type.ComponentType[kind.component] end)
 		local okAll, entities = false, nil
-		if okType and componentType then
-			okAll, entities = pcall(api.engine.getEntitiesWithComponent, componentType)
+		if kind.list then
+			okAll, entities = pcall(kind.list)
+		else
+			local okType, componentType = pcall(function() return api.type.ComponentType[kind.component] end)
+			if okType and componentType then
+				okAll, entities = pcall(api.engine.getEntitiesWithComponent, componentType)
+			end
 		end
+		if okAll and type(entities) ~= "table" then okAll, entities = false, "keine Liste: " .. type(entities) end
 		if not okAll then
 			guiLog(kind.key .. " lesen fehlgeschlagen: " .. tostring(entities))
 		else

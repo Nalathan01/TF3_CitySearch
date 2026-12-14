@@ -44,7 +44,6 @@ local DATA = {
 	TOWN = { 101, 102, 103 },
 	INDUSTRY = { 201 },
 	STATION_GROUP = { 301, 302 },
-	LINE = { 401 },
 	VEHICLE_DEPOT = { 501 },
 	WAREHOUSE = {},
 }
@@ -55,7 +54,8 @@ local ct = setmetatable({}, { __index = function(_, k) return k end })
 api = {
 	type = { ComponentType = ct },
 	engine = {
-		getEntitiesWithComponent = function(c) return DATA[c] end,
+		system = { lineSystem = { getLines = function() return { 401 } end } },
+		getEntitiesWithComponent = function(c) if c == "LINE" then error("Cannot loop over this component type") end return DATA[c] end,
 		getComponent = function(e, c) if c == "LINE" and e == 401 then return { stops = { { stationGroup = 301 } } } end end,
 		util = { getEntityName = function(e) return names[e] end, town = { getTownCapacityUsage = function(e) return usage[e] end } },
 	},
