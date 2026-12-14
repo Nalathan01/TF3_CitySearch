@@ -125,14 +125,19 @@ local function openWindow()
 end
 
 local StadtsuchePlugin = react.RegisterPluginRecipe(main_mod_button_area.MainModButtonAreaExtension, "NalathanStadtsuchePlugin", function()
-	return builtin.Button{
-		meta = { tooltip = _("STADTSUCHE_TITEL") },
-		content = builtin.ImageView{
-			meta = { tooltip = _("STADTSUCHE_TITEL"), styleSheet = styleutil.makeStyle{ size = { 32, 32 } } },
-			path = "nalathan_stadtsuche::/stadtsuche/search_icon.tga",
-			scaling = builtin.type.ImageViewScaling.AutoFit,
+	return builtin.BoxLayout{
+		orientation = builtin.type.Orientation.Vertical,
+		children = {
+			builtin.Button{
+				meta = { tooltip = _("STADTSUCHE_TITEL") },
+				content = builtin.ImageView{
+					meta = { tooltip = _("STADTSUCHE_TITEL"), styleSheet = styleutil.makeStyle{ size = { 32, 32 } } },
+					path = "nalathan_stadtsuche::/stadtsuche/search_icon.tga",
+					scaling = builtin.type.ImageViewScaling.AutoFit,
+				},
+				onClick = function() pcall(openWindow) end,
+			},
 		},
-		onClick = function() pcall(openWindow) end,
 	}
 end)
 

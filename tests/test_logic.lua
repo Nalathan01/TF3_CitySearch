@@ -55,7 +55,7 @@ ug_require = function(p)
 	if p:find("react.lua") then return { RegisterWrapperRecipe = function(_, _, f) windowFn = f return f end, RegisterPluginRecipe = function(_, _, f) return f end, useStateLazy = function() return { old = function() return "ha" end, set = function() end } end } end
 	if p:find("game_react_globals") then return { getDefaultWindowApi = function() return nil end } end
 	if p:find("main_mod_button_area") then return { MainModButtonAreaExtension = {} } end
-	return setmetatable({ type = { Orientation = {}, ImageViewScaling = {} } }, { __index = function() return function(t) return t end end })
+	return setmetatable({ type = { Orientation = { Vertical = "V", Horizontal = "H" }, ImageViewScaling = { AutoFit = "A" } } }, { __index = function(_, k) return function(t) t.kind = k return t end end })
 end
 _ = function(k) return k end
 local realRequire = require
@@ -66,6 +66,8 @@ end
 dofile(ROOT .. "stadtsuche_gui.script.lua")
 local plugin = data().StadtsuchePlugin
 check("plugin baut button", type(plugin) == "function" and type(plugin()) == "table")
+local root = plugin()
+check("plugin liefert layout", root.kind == "BoxLayout" and root.children[1].kind == "Button" and type(root.children) == "table" and #root.children == 1 and root.children[1].onClick ~= nil and root.children[1].content.path:find("search_icon.tga", 1, true) ~= nil)
 local joined = table.concat(logs, "\n")
 check("kein fehler im log", not joined:find("fehlgeschlagen") and not joined:find("nicht geladen"))
 
