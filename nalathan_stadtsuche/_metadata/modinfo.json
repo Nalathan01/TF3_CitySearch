@@ -1,0 +1,21 @@
+{
+    "authors": [
+        {
+            "name": "Nalathan",
+            "role": "CREATOR"
+        }
+    ],
+    "name": "Town Search",
+    "summary": "A button with a search window to jump to any town by name.",
+    "description": "TOWN SEARCH\nA small button in the top mod area opens a search window. Type part of a town name (renamed towns included, upper or lower case does not matter) and click a result to jump there with the camera. The list shows the population of each town.\n\nSTADTSUCHE\nEin kleiner Knopf im oberen Mod-Bereich öffnet ein Suchfenster. Einen Teil des Stadtnamens eingeben (auch umbenannte Städte, Groß- und Kleinschreibung egal) und auf einen Treffer klicken, die Kamera springt dorthin. Die Liste zeigt die Einwohnerzahl.",
+    "localization": {
+        "de": {
+            "name": "Stadtsuche",
+            "summary": "Ein Knopf mit Suchfenster, um per Namen zu jeder Stadt zu springen."
+        }
+    },
+    "tags": [
+        "Script Mod"
+    ],
+    "url": ""
+}

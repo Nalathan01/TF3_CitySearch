@@ -1,0 +1,14 @@
+{
+    "en": {
+        "STADTSUCHE_TITEL": "Town search",
+        "STADTSUCHE_PLATZHALTER": "Town name",
+        "STADTSUCHE_KEINE": "No town found",
+        "STADTSUCHE_MEHR": "%d more, please type more letters"
+    },
+    "de": {
+        "STADTSUCHE_TITEL": "Stadtsuche",
+        "STADTSUCHE_PLATZHALTER": "Stadtname",
+        "STADTSUCHE_KEINE": "Keine Stadt gefunden",
+        "STADTSUCHE_MEHR": "%d weitere, bitte mehr Buchstaben eingeben"
+    }
+}

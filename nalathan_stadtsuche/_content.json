@@ -1,0 +1,9 @@
+{
+  "archives": null,
+  "files": [
+    "stadtsuche/search_icon.tga",
+    "stadtsuche/stadtsuche_gui.script.lua",
+    "stadtsuche/stadtsuche_logic.lua",
+    "stadtsuche/stadtsuche_plugin.res.lua"
+  ]
+}
