@@ -1,6 +1,6 @@
 local M = {}
 
-M.MAX_HITS = 15
+M.MAX_HITS = 20
 
 function M.lower(text)
 	return string.lower(tostring(text or ""))
@@ -11,13 +11,16 @@ function M.matches(name, query)
 	return string.find(M.lower(name), M.lower(query), 1, true) ~= nil
 end
 
-function M.search(towns, query, maxHits)
+function M.search(items, query, maxHits)
 	local hits = {}
-	for __, t in ipairs(towns) do
+	for __, t in ipairs(items) do
 		if M.matches(t.name, query) then hits[#hits + 1] = t end
 	end
 	table.sort(hits, function(a, b)
-		if a.population ~= b.population then return a.population > b.population end
+		local oa, ob = a.order or 1, b.order or 1
+		if oa ~= ob then return oa < ob end
+		local pa, pb = a.population or 0, b.population or 0
+		if pa ~= pb then return pa > pb end
 		return M.lower(a.name) < M.lower(b.name)
 	end)
 	local total = #hits

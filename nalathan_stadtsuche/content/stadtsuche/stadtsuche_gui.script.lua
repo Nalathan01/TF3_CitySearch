@@ -12,38 +12,96 @@ end
 
 if not okLogic then guiLog("Logikmodul nicht geladen: " .. tostring(logic)) end
 
-local loggedTowns = {}
+local loggedItems = {}
 local loggedUsageError = false
+local cache = { at = -1e9, items = nil }
 
-local function readTowns()
-	local towns = {}
-	local okAll, entities = pcall(api.engine.getEntitiesWithComponent, api.type.ComponentType.TOWN)
-	if not okAll then
-		guiLog("Staedte lesen fehlgeschlagen: " .. tostring(entities))
-		return towns
+local KINDS = {
+	{ key = "town", component = "TOWN", label = nil },
+	{ key = "industry", component = "INDUSTRY", label = "STADTSUCHE_ART_INDUSTRY" },
+	{ key = "station", component = "STATION_GROUP", label = "STADTSUCHE_ART_STATION" },
+	{ key = "line", component = "LINE", label = "STADTSUCHE_ART_LINE" },
+	{ key = "depot", component = "VEHICLE_DEPOT", label = "STADTSUCHE_ART_DEPOT" },
+	{ key = "warehouse", component = "WAREHOUSE", label = "STADTSUCHE_ART_WAREHOUSE" },
+}
+
+local function entityName(entity)
+	local okName, name = pcall(api.engine.util.getEntityName, entity)
+	if okName and type(name) == "string" and name ~= "" then return name end
+	local okC, comp = pcall(api.engine.getComponent, entity, api.type.ComponentType.NAME)
+	if okC and comp and type(comp.name) == "string" and comp.name ~= "" then return comp.name end
+	return nil
+end
+
+local function townPopulation(entity)
+	local population, used = 0, 0
+	local okUse, use = pcall(api.engine.util.town.getTownCapacityUsage, entity)
+	if okUse and type(use) == "table" and use[1] then
+		used = tonumber(use[1].used) or 0
+		population = tonumber(use[1].capacity) or 0
+	elseif not loggedUsageError then
+		loggedUsageError = true
+		guiLog("Einwohner lesen fehlgeschlagen: " .. tostring(use))
 	end
-	for __, entity in ipairs(entities) do
-		local okName, name = pcall(api.engine.util.getEntityName, entity)
-		local population, used = 0, 0
-		local okUse, use = pcall(api.engine.util.town.getTownCapacityUsage, entity)
-		if okUse and type(use) == "table" and use[1] then
-			used = tonumber(use[1].used) or 0
-			population = tonumber(use[1].capacity) or 0
-		elseif not loggedUsageError then
-			loggedUsageError = true
-			guiLog("Einwohner lesen fehlgeschlagen: " .. tostring(use))
+	return population, used
+end
+
+local function readItems()
+	local now = os.clock()
+	if cache.items and now - cache.at < 1 then return cache.items end
+	local items = {}
+	for order, kind in ipairs(KINDS) do
+		local okType, componentType = pcall(function() return api.type.ComponentType[kind.component] end)
+		local okAll, entities = false, nil
+		if okType and componentType then
+			okAll, entities = pcall(api.engine.getEntitiesWithComponent, componentType)
 		end
-		if okName and type(name) == "string" and name ~= "" then
-			towns[#towns + 1] = { entity = entity, name = name, population = population }
-			if not loggedTowns[entity] then
-				loggedTowns[entity] = true
-				guiLog(string.format("Stadt %s '%s' Einwohner %d (belegt %d)", tostring(entity), name, population, used))
-			end
+		if not okAll then
+			guiLog(kind.key .. " lesen fehlgeschlagen: " .. tostring(entities))
 		else
-			guiLog("Stadt ohne Namen " .. tostring(entity))
+			for __, entity in ipairs(entities) do
+				local name = entityName(entity)
+				if name then
+					local item = { entity = entity, name = name, kind = kind.key, label = kind.label, order = order, population = 0 }
+					local detail = ""
+					if kind.key == "town" then
+						local population, used = townPopulation(entity)
+						item.population = population
+						detail = string.format(" Einwohner %d (belegt %d)", population, used)
+					end
+					items[#items + 1] = item
+					local id = kind.key .. tostring(entity)
+					if not loggedItems[id] then
+						loggedItems[id] = true
+						guiLog(string.format("%s %s '%s'%s", kind.key, tostring(entity), name, detail))
+					end
+				else
+					local id = "noname" .. kind.key .. tostring(entity)
+					if not loggedItems[id] then
+						loggedItems[id] = true
+						guiLog(kind.key .. " ohne Namen " .. tostring(entity))
+					end
+				end
+			end
 		end
 	end
-	return towns
+	cache.at, cache.items = now, items
+	return items
+end
+
+local function focusTarget(item)
+	if item.kind ~= "line" then return item.entity end
+	local target = nil
+	pcall(function()
+		local comp = api.engine.getComponent(item.entity, api.type.ComponentType.LINE)
+		if comp and comp.stops and comp.stops[1] then target = comp.stops[1].stationGroup end
+	end)
+	return target or item.entity
+end
+
+local function rowText(item)
+	if item.kind == "town" then return string.format("%s (%d)", item.name, item.population) end
+	return string.format("%s  [%s]", item.name, _(item.label))
 end
 
 local SearchWindow
@@ -73,18 +131,19 @@ SearchWindow = react.RegisterWrapperRecipe("NalathanStadtsucheWindow", builtin.W
 		},
 	}
 	if okLogic and text ~= "" then
-		local towns = readTowns()
-		local hits, total = logic.search(towns, text, logic.MAX_HITS)
+		local items = readItems()
+		local hits, total = logic.search(items, text, logic.MAX_HITS)
 		if lastLogged ~= text then
 			lastLogged = text
-			guiLog(string.format("Suche '%s': %d von %d Staedten", text, total, #towns))
+			guiLog(string.format("Suche '%s': %d von %d Eintraegen", text, total, #items))
 		end
 		for __, t in ipairs(hits) do
 			rows[#rows + 1] = builtin.Button{
-				content = builtin.TextView{ meta = { class = "font-scale-body" }, text = string.format("%s (%d)", t.name, t.population) },
+				content = builtin.TextView{ meta = { class = "font-scale-body" }, text = rowText(t) },
 				onClick = function()
-					local ok, err = pcall(api.gui.camera.focusEntity, t.entity)
-					guiLog(string.format("Kamera zu %s (%s): %s", t.name, tostring(t.entity), ok and "ok" or tostring(err)))
+					local target = focusTarget(t)
+					local ok, err = pcall(api.gui.camera.focusEntity, target)
+					guiLog(string.format("Kamera zu %s %s (%s, Ziel %s): %s", t.kind, t.name, tostring(t.entity), tostring(target), ok and "ok" or tostring(err)))
 				end,
 			}
 		end

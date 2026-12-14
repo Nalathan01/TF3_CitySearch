@@ -1,14 +1,24 @@
 {
     "en": {
-        "STADTSUCHE_TITEL": "Town search",
-        "STADTSUCHE_PLATZHALTER": "Town name",
-        "STADTSUCHE_KEINE": "No town found",
-        "STADTSUCHE_MEHR": "%d more, please type more letters"
+        "STADTSUCHE_TITEL": "Search",
+        "STADTSUCHE_PLATZHALTER": "Town, industry, station, line",
+        "STADTSUCHE_KEINE": "Nothing found",
+        "STADTSUCHE_MEHR": "%d more, please type more letters",
+        "STADTSUCHE_ART_INDUSTRY": "Industry",
+        "STADTSUCHE_ART_STATION": "Station",
+        "STADTSUCHE_ART_LINE": "Line",
+        "STADTSUCHE_ART_DEPOT": "Depot",
+        "STADTSUCHE_ART_WAREHOUSE": "Warehouse"
     },
     "de": {
-        "STADTSUCHE_TITEL": "Stadtsuche",
-        "STADTSUCHE_PLATZHALTER": "Stadtname",
-        "STADTSUCHE_KEINE": "Keine Stadt gefunden",
-        "STADTSUCHE_MEHR": "%d weitere, bitte mehr Buchstaben eingeben"
+        "STADTSUCHE_TITEL": "Suche",
+        "STADTSUCHE_PLATZHALTER": "Stadt, Industrie, Haltestelle, Linie",
+        "STADTSUCHE_KEINE": "Nichts gefunden",
+        "STADTSUCHE_MEHR": "%d weitere, bitte mehr Buchstaben eingeben",
+        "STADTSUCHE_ART_INDUSTRY": "Industrie",
+        "STADTSUCHE_ART_STATION": "Haltestelle",
+        "STADTSUCHE_ART_LINE": "Linie",
+        "STADTSUCHE_ART_DEPOT": "Depot",
+        "STADTSUCHE_ART_WAREHOUSE": "Lager"
     }
 }
