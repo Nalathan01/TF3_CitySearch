@@ -5,12 +5,12 @@
             "role": "CREATOR"
         }
     ],
-    "name": "Search",
+    "name": "Search: Jump to Any Town, Line or Stop",
     "summary": "A button with a search window to jump to any town, industry, station, line, depot or warehouse by name.",
-    "description": "SEARCH\nA small button in the top mod area opens a search window. Type part of a name (renamed entries included, upper or lower case does not matter) and click a result to jump there with the camera. Towns, industries, stations, lines, depots and warehouses are searched. Towns are listed first with their population.\n\nSUCHE\nEin kleiner Knopf im oberen Mod-Bereich öffnet ein Suchfenster. Einen Teil des Namens eingeben (auch umbenannte Einträge, Groß- und Kleinschreibung egal) und auf einen Treffer klicken, die Kamera springt dorthin. Gesucht wird in Städten, Industrien, Haltestellen, Linien, Depots und Lagern. Städte stehen zuerst, mit Einwohnerzahl.",
+    "description": "SEARCH: JUMP TO ANY TOWN, LINE OR STOP\nLost track of something on a big map? Type a few letters and the camera takes you there.\n- A small magnifier button in the top mod area opens the search window\n- Searches towns, industries, stations, lines, depots and warehouses\n- Type part of a name, upper or lower case does not matter, renamed entries are found too\n- Towns are listed first with their population, other entries show their type\n- Click a result and the camera jumps there, a line jumps to its first station\n\nSUCHE: SPRING ZU STADT, LINIE ODER HALTESTELLE\nAuf einer großen Karte etwas aus den Augen verloren? Ein paar Buchstaben tippen und die Kamera springt hin.\n- Ein kleiner Lupen-Knopf im oberen Mod-Bereich öffnet das Suchfenster\n- Gesucht wird in Städten, Industrien, Haltestellen, Linien, Depots und Lagern\n- Einen Teil des Namens eingeben, Groß- und Kleinschreibung egal, auch umbenannte Einträge werden gefunden\n- Städte stehen zuerst, mit Einwohnerzahl, andere Einträge zeigen ihre Art\n- Auf einen Treffer klicken, die Kamera springt hin, eine Linie springt zu ihrer ersten Haltestelle\n\nBUG REPORTS / FEHLERMELDUNGEN\nBug reports please only via mod.io. Comments on other download sites cannot be read or answered.\nFehlermeldungen bitte nur über mod.io. Kommentare auf anderen Download-Seiten können nicht gelesen oder beantwortet werden.",
     "localization": {
         "de": {
-            "name": "Suche",
+            "name": "Suche: Spring zu Stadt, Linie oder Haltestelle",
             "summary": "Ein Knopf mit Suchfenster, um per Namen zu Städten, Industrien, Haltestellen, Linien, Depots und Lagern zu springen."
         }
     },

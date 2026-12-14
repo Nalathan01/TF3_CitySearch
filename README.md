@@ -1,4 +1,4 @@
-# Town Search
+# Search
 
 Transport Fever 3 mod. A small button with a magnifier icon in the top mod area opens a search window.
 
