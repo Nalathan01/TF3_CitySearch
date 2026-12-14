@@ -12,3 +12,7 @@ Transport Fever 3 mod. A small button with a magnifier icon in the top mod area 
 Install: copy the folder `nalathan_stadtsuche` into the TF3 `mods` folder and enable it. German and English texts are included.
 
 Tests: `lua tests/test_logic.lua` runs the search logic and the window with a mocked game API.
+
+## Feedback and contributions
+
+Bug reports, ideas and contributions are welcome through GitHub Issues.
